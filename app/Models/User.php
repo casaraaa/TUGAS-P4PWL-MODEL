@@ -17,11 +17,28 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $primaryKey = 'npm';
+    public $incrementing = 'false';
+    protected $keyType = 'string';
+
     protected $fillable = [
-        'name',
+        'npm',
+        'username',
+        'first_name',
+        'last_name',
         'email',
         'password',
     ];
+
+    // protected function fullname(): Attribute {
+    //     return Attribute::make(
+    //         get: fn () => $this->first_name.' '.$this->last_name
+    //     );
+    // }
+
+    public function loans(){
+        return $this->hasMany(Loan::class, 'user_npm', 'npm');
+    }
 
     /**
      * The attributes that should be hidden for serialization.
